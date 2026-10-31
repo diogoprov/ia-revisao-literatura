@@ -92,6 +92,50 @@ Se a busca em si passou a ser feita por uma máquina, **a busca virou parte do m
 Slides da palestra anterior: <https://provetelab.org/ia-escrita-cientifica/>
 :::
 
+## O que é, afinal, um "LLM" {#o-que-e-afinal-um-llm .smaller}
+
+::: {.columns}
+::: {.column width="54%"}
+
+```{=html}
+<svg viewBox="0 0 570 420" width="100%" style="max-height:400px" role="img"
+     aria-label="Diagrama de elipses aninhadas: inteligência artificial contém aprendizado de máquina, que contém redes neurais, que contêm aprendizado profundo, que contém a IA generativa, que contém os grandes modelos de linguagem.">
+  <ellipse cx="285" cy="210" rx="270" ry="192" fill="#1c6e8c" fill-opacity="0.10" stroke="#1c6e8c" stroke-width="1.5"/>
+  <ellipse cx="285" cy="227" rx="238" ry="165" fill="#a8710a" fill-opacity="0.12" stroke="#a8710a" stroke-width="1.5"/>
+  <ellipse cx="285" cy="244" rx="206" ry="138" fill="#a32f2f" fill-opacity="0.11" stroke="#a32f2f" stroke-width="1.5"/>
+  <ellipse cx="285" cy="261" rx="174" ry="111" fill="#6c757d" fill-opacity="0.16" stroke="#59616b" stroke-width="1.5"/>
+  <ellipse cx="285" cy="278" rx="142" ry="84"  fill="#2f6f3e" fill-opacity="0.16" stroke="#2f6f3e" stroke-width="1.5"/>
+  <ellipse cx="285" cy="295" rx="105" ry="60"  fill="#e8b93a" fill-opacity="0.38" stroke="#a8710a" stroke-width="1.5"/>
+
+  <text x="285" y="46"  text-anchor="middle" font-family="sans-serif" font-size="17" font-weight="600" fill="#144f64">Inteligência artificial</text>
+  <text x="285" y="90"  text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="600" fill="#8a5c08">Aprendizado de máquina</text>
+  <text x="285" y="134" text-anchor="middle" font-family="sans-serif" font-size="15" font-weight="600" fill="#a32f2f">Redes neurais</text>
+  <text x="285" y="178" text-anchor="middle" font-family="sans-serif" font-size="14.5" font-weight="600" fill="#3f4750">Aprendizado profundo</text>
+  <text x="285" y="222" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="600" fill="#2f6f3e">IA generativa</text>
+  <text x="285" y="268" text-anchor="middle" font-family="sans-serif" font-size="15" font-weight="600" fill="#7a4f06">LLM</text>
+  <text x="285" y="290" text-anchor="middle" font-family="sans-serif" font-size="11.5" fill="#7a4f06">ChatGPT · Claude · Gemini</text>
+</svg>
+```
+
+:::
+::: {.column width="46%"}
+
+**LLM** — *large language model*, grande modelo de linguagem: um modelo generativo treinado para **prever o próximo token** em texto. ChatGPT, Claude e Gemini são *interfaces* sobre LLMs.
+
+**Aprendizado de máquina** ajusta parâmetros a partir de dados, em vez de seguir regras escritas à mão. A sua regressão logística está aqui dentro — e a PCA, e o NMDS.
+
+::: {.bsl-alerta}
+O aninhamento é **aproximação didática, não taxonomia estrita**: modelos generativos existem desde antes do aprendizado profundo — n-gramas e modelos ocultos de Markov geram dados e não são redes neurais. O que é verdade é que a **IA generativa de hoje** é construída sobre aprendizado profundo.
+:::
+
+:::
+:::
+
+::: {.fonte}
+Diagrama original, redesenhado para estes slides · CC BY 4.0. Esquemas aninhados desse tipo circulam amplamente na divulgação; este não reproduz nenhum deles.
+:::
+
+
 ## Um editor faz a pergunta em voz alta {#um-editor-faz-a-pergunta-em-voz-alta .smaller}
 
 Editorial de *Reviews in Aquaculture*, julho de 2026. O título já é a tese inteira:
