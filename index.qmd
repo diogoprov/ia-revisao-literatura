@@ -851,12 +851,14 @@ Lahlou S, Gouttebroze A, Oraee A, Madera J (2026). *Writing literature reviews w
 Scherbakov et al. (2025) revisaram **172 estudos** de automação de revisão com LLM e compilaram as métricas reportadas por estágio. À esquerda, modelos tipo GPT; à direita, tipo BERT.
 
 ::: {.bsl-fig .bsl-fig-peq}
-![](assets/figs/jamia-fig6-desempenho.png){fig-alt="Boxplots de acurácia, F1, precisão, recall e especificidade em três estágios — busca de publicações, triagem por título/resumo e extração de dados — para modelos GPT (A) e BERT (B). A busca tem desempenho muito inferior aos outros dois estágios."}
+![](assets/figs/jamia-fig6-desempenho.png){fig-alt="Boxplots de acurácia, F1, precisão, recall e especificidade em três estágios — busca de publicações, triagem por título/resumo e extração de dados — para modelos GPT (A) e BERT (B). No painel A, a busca tem desempenho muito inferior aos outros dois estágios; no painel B, aparece só como duas linhas pouco acima de 70%."}
 :::
 
 ::: {.bsl-destaque}
-Leia o primeiro grupo de cada painel. **"Searching for publications" tem F1 e recall perto do chão**, enquanto triagem e extração ficam entre 70% e 90%. Os próprios autores explicam: *"The relatively low result in searching for publications can be attributed to high hallucination rates, when these models are prompted to generate scientific citations."*
+Leia o primeiro grupo do **painel A** (GPT). **"Searching for publications" tem F1 e recall perto do chão**, enquanto as medianas de triagem e extração ficam entre cerca de 65% e 90%. Os próprios autores explicam: *"The relatively low result in searching for publications can be attributed to high hallucination rates, when these models are prompted to generate scientific citations."*
 :::
+
+No **painel B** (BERT) a queda não aparece: a busca são só duas linhas, pouco acima de 70%, sem caixa — pouco dado para concluir.
 
 ::: {.credito}
 Fig. 6 de Scherbakov D, Hubig N, Jansari V, Bakumenko A, Lenert LA (2025), *J Am Med Inform Assoc* 32:1071–1086, doi:10.1093/jamia/ocaf063. Reproduzida sem alterações sob CC BY-NC 4.0.
@@ -875,7 +877,7 @@ Isso reorganiza o fluxo inteiro:
 | Formular a pergunta e os critérios | **humano** | é a decisão científica |
 | Construir a busca | **humano + base** (booleana, `litsearchr`, OpenAlex) | precisa de sensibilidade e de ser reexecutável |
 | Ampliar com sementes | **IA** (Consensus, Undermind) | alta precisão ajuda aqui |
-| Triagem de título/resumo | **IA supervisionada** (ASReview) | 70–90% e escala |
+| Triagem de título/resumo | **IA supervisionada** (ASReview) | medianas de ~65–90% (GPT), e escala |
 | Extração de dados | **IA supervisionada** | o melhor desempenho medido |
 | Síntese e interpretação | **humano** | é o artigo |
 
