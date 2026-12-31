@@ -10,8 +10,9 @@ Atribuição sugerida:
   onde elas falham e como reportar. https://provetelab.org/ia-revisao-literatura/
   CC BY 4.0
 
-Isso inclui os dois diagramas esquemáticos desenhados em SVG diretamente no
-index.qmd (os dois mecanismos de erro; sensibilidade x precisao).
+Isso inclui os quatro diagramas esquemáticos desenhados em SVG diretamente no
+index.qmd (mapa dos termos; os dois mecanismos de erro; cobertura das bases;
+sensibilidade x precisao).
 
 
 FIGURAS DE TERCEIROS — MANTÊM A LICENÇA DO ORIGINAL
@@ -32,5 +33,5 @@ uso comercial.
     Licença: CC BY-NC 4.0
     https://creativecommons.org/licenses/by-nc/4.0/
 
-  assets/qr-provetelab.png
+  assets/qr-slides.png
     QR code gerado pelo autor. CC BY 4.0.
