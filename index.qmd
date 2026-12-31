@@ -34,13 +34,13 @@ format:
 :::
 
 | | Bloco | Min |
-|---|---|---|
-| 1 | A web que os robôs leem — e por que isso chega à sua revisão | 25 |
-| 2 | A saída: bases legíveis por máquina | 20 |
-| — | *Intervalo / instalar o que falta* | 10 |
+|-----|--------------------------------------------------------------|------|
+| 1 | A web que os robôs leem — e por que isso chega à sua revisão | 26 |
+| 2 | A saída: bases legíveis por máquina | 16 |
+| — | *Intervalo / instalar o que falta* | 6 |
 | 3 | **Mão na massa**: a mesma pergunta em duas ferramentas + R | 40 |
-| 4 | Demonstração: agente com MCP | 10 |
-| 5 | Fechamento: modelos abertos, acesso e como declarar | 15 |
+| 4 | Custo, acesso e demonstração: agente com MCP | 11 |
+| 5 | Fechamento: como declarar e a receita em uma página | 12 |
 
 ::: {.fonte}
 Slides, código e todas as referências: <https://provetelab.org/ia-revisao-literatura/>
@@ -152,25 +152,13 @@ E o autor não desvia da versão incômoda da pergunta — citando pelo nome uma
 A resposta dele separa duas coisas que costumamos confundir: *"Synthesising literature is **not the same** as understanding it from the inside."*
 :::
 
+**Guardem *"These tools are good now"* para o bloco 3:** é juízo de editor, não medição — e vai bater de frente com a evidência quantitativa que veremos.
+
 **Declaração de conflito de interesse:** sou editor na Wiley, que publica esse periódico e mantém o Scholar Gateway citado acima.
 
 ::: {.fonte}
 Turchini GM (2026). Reviews in Aquaculture 18:e70196. [doi:10.1111/raq.70196](https://doi.org/10.1111/raq.70196) — acesso aberto.
 :::
-
-## Por que esse editorial abre o workshop e não o encerra {#por-que-esse-editorial-abre-o-workshop .smaller}
-
-Ele responde *"por que ainda precisamos de revisões escritas por gente?"* assim: quem fez a pesquisa primária sabe onde estão as fraquezas metodológicas do campo, sabe **o que os dados não dizem**, e sabe onde a incerteza é real. Nada disso está no texto publicado — portanto nada disso é recuperável por busca.
-
-::: {.bsl-destaque}
-*"A well-referenced summary of the literature, however fluently written, is not a review article just because it is structured like one."*
-:::
-
-::: {.bsl-alerta}
-**Mas guardem uma frase dele para o bloco 3.** Quando o editorial afirma que essas ferramentas *"are good now"*, isso é **juízo de editor, não medição** — e vai bater de frente com a evidência quantitativa que veremos. Ter as duas coisas na mesa é o ponto: a percepção de quem edita e o número de quem mediu não estão no mesmo lugar.
-:::
-
-E há uma diferença de escopo: o editorial trata de **escrever** revisões, que era a palestra anterior. Hoje o assunto é a etapa antes dela — **achar** o que vai ser revisado.
 
 ## Três teses que este workshop defende {#tres-teses-que-este-workshop-defende .smaller}
 
@@ -198,7 +186,7 @@ Antes de qualquer slide sobre o problema, vamos **produzir o problema** aqui, ag
 1. **Alguém da sala dá o tema.** Quanto mais específico e mais nosso, melhor:
    um gênero de anuro, uma região, um processo.
 2. Eu peço a um LLM **sem busca** (chat comum, sem "deep research", sem navegação):
-   *"Liste 5 artigos revisados por pares sobre <tema>, com autores, ano, periódico e DOI."*
+   *"Liste 5 artigos revisados por pares sobre \<tema\>, com autores, ano, periódico e DOI."*
 3. Projeto a resposta. Todo mundo lê. **Parece perfeita.**
 4. Rodo o verificador no R, ao vivo, contra a API do CrossRef.
 5. **Contamos no quadro:** de 5, quantos existem?
@@ -380,77 +368,61 @@ Zhao et al. (2026) verificaram **111 milhões de referências em 2,5 milhões de
 Zhao Z, Wang Y, Stuart T, De Vaan M, Ginsparg P, Yin Y (2026). *LLM hallucinations in the wild: Large-scale evidence from non-existent citations*. arXiv:2605.07723 · Cobertura: Stokel-Walker C, *Nature* (14/05/2026) <https://www.nature.com/articles/d41586-026-01545-1> e Naddaf M, Quill E, *Nature* (01/04/2026) <https://www.nature.com/articles/d41586-026-00969-z>
 :::
 
-## Quem é mais atingido {#quem-e-mais-atingido .smaller}
+## Quanto se inventa, em condição controlada {#quanto-se-inventa-em-condicao-controlada .smaller}
 
-No mesmo levantamento, as citações inexistentes **não se distribuem ao acaso**:
+O levantamento anterior mede o que **sobreviveu até a publicação**. Estes dois medem o processo na origem:
+
+| | Seifi & Seyfi (2026) | Ülkir & Paslı (2026) |
+|----------|----------------------------|--------------------|
+| Desenho | 300 referências de neurointensivismo, três modelos **sem acesso à web**; dois especialistas conferindo às cegas (κ = 0,91; IC 95%: 0,86–0,96) | 1.800 referências de anatomia |
+| O que contam | alguma imprecisão de citação (entre parênteses: **completamente fabricadas**) | alucinação |
+| DeepSeek | V3: 23% (8%) — a **menor** | V3.2: 47,5% — a **maior** |
+| GPT | 5.3: 69% (27%) | 5.2: 23,2% — a **menor** |
+| Outro modelo | Grok-4: 73% (**50%**) — a **maior** | Gemini 3 Pro: 45,8% |
+| Total | 55,0% (28,3%) | |
+
+::: {.bsl-alerta}
+**A ordem dos modelos se inverte.** DeepSeek vai melhor que GPT no primeiro estudo e pior no segundo. O que **não se sustenta**: qualquer frase do tipo "use o modelo X, que inventa menos". Versões, prompts, domínios e critérios de julgamento diferem — estamos medindo um alvo móvel com réguas incomparáveis.
+:::
+
+::: {.bsl-destaque}
+O que os dois **concordam**: as taxas são altas em termos absolutos, e verificação humana é obrigatória. No primeiro, metade das referências do modelo pior **não existia** — e elas "appear complete and credible".
+:::
+
+::: {.fonte}
+Segundo o PubMed: Seifi A, Seyfi A (2026). *Hallucination Rate of Peer-Reviewed Citations Generated by Large Language Models in Neurocritical Care*. Crit Care Explor 8(9):e1474. [doi:10.1097/CCE.0000000000001474](https://doi.org/10.1097/CCE.0000000000001474) · Ülkir M, Paslı B (2026). *Reference Hallucination, Citation Reliability, and Readability of Large Language Models in Anatomy-Related Question Answering*. Clin Anat. [doi:10.1002/ca.70187](https://doi.org/10.1002/ca.70187)
+:::
+
+## Quem é mais atingido: o erro tem direção {#quem-e-mais-atingido .smaller}
+
+As citações inventadas **não se distribuem ao acaso**. Duas assimetrias, no mesmo sentido:
+
+::: {.columns}
+::: {.column width="50%"}
+**Quem publica e quem é citado** (Zhao et al. 2026)
 
 - aparecem mais em trabalhos de **equipes pequenas** e de **pesquisadores em início de carreira**;
 - e, quando inventadas, atribuem crédito desproporcionalmente a **pesquisadores já proeminentes** e a **homens**.
+:::
+::: {.column width="50%"}
+**De onde vem a literatura** (Kim et al. 2025)
+
+- 3.451 citações geradas por quatro modelos, conferidas na API do CrossRef: a alucinação **passou de 80%** para publicações de **países de baixa renda**;
+- a fabricação cresceu forte para publicações dos anos 2020 em todas as regiões;
+- importância dos fatores: **modelo > nível de renda do país > período de publicação**.
+:::
+:::
 
 ::: {.bsl-destaque}
-Ou seja: quem tem menos estrutura de verificação erra mais, e o erro **reforça a hierarquia de prestígio que já existe**. A alucinação não é ruído aleatório — ela tem direção.
+Quem tem menos estrutura de verificação erra mais, e o erro **reforça a hierarquia de prestígio que já existe**.
 :::
 
 ::: {.bsl-alerta}
-Some isso ao que vamos ver adiante (Kim et al. 2025): a taxa de invenção é maior para a literatura de países de baixa renda. Duas assimetrias, no mesmo sentido.
+Para nós isso é concreto: a literatura **brasileira, latino-americana e africana** é justamente a que o modelo conhece pior — e portanto a que ele mais inventa. Guarde isto para o bloco 4.
 :::
 
 ::: {.fonte}
-Zhao et al. (2026), arXiv:2605.07723 — preprint.
-:::
-
-## Quanto se inventa, em condição controlada {#quanto-se-inventa-em-condicao-controlada .smaller}
-
-O levantamento acima mede o que **sobreviveu até a publicação**. Este mede o processo na origem: Seifi & Seyfi (2026) submeteram 10 tópicos de neurointensivismo a **três modelos sem acesso à web** (zero-shot, recuperação desligada), pedindo 10 referências por tópico — 300 referências, conferidas às cegas por dois especialistas contra PubMed, DOI, Google Scholar e CrossRef:
-
-- **55,0%** (165/300) continham alguma imprecisão de citação;
-- **28,3%** (85/300) eram **completamente fabricadas**;
-- por modelo: DeepSeek-V3 23% (fabricação 8%), GPT-5.3 69% (27%), Grok-4 73% (**50%**).
-- Concordância entre avaliadores excelente: **κ = 0,91** (IC 95%: 0,86–0,96).
-
-::: {.bsl-destaque}
-Metade das referências do modelo pior **não existia**. E elas "appear complete and credible" — é exatamente esse o problema.
-:::
-
-::: {.fonte}
-Segundo o PubMed: Seifi A, Seyfi A (2026). *Hallucination Rate of Peer-Reviewed Citations Generated by Large Language Models in Neurocritical Care*. Crit Care Explor 8(9):e1474. [doi:10.1097/CCE.0000000000001474](https://doi.org/10.1097/CCE.0000000000001474)
-:::
-
-## Uma lição de medição, de graça {#uma-licao-de-medicao-de-graca .smaller}
-
-Um segundo estudo, no mesmo ano, com desenho parecido (1.800 referências de anatomia):
-
-- ChatGPT 5.2: **23,2%** de alucinação — a **menor** taxa
-- Gemini 3 Pro: 45,8% · DeepSeek V3.2: **47,5%** — a **maior**
-
-::: {.bsl-alerta}
-**Os dois estudos invertem o ranking dos modelos.** No primeiro, DeepSeek é o melhor e GPT o pior; no segundo, o contrário.
-:::
-
-::: {.bsl-destaque}
-O que os dois **concordam**: as taxas são altas em termos absolutos, e verificação humana é obrigatória. O que **não se sustenta**: qualquer frase do tipo "use o modelo X, que inventa menos". Versões, prompts, domínios e critérios de julgamento diferem — estamos medindo um alvo móvel com réguas incomparáveis.
-:::
-
-::: {.fonte}
-Segundo o PubMed: Ülkir M, Paslı B (2026). *Reference Hallucination, Citation Reliability, and Readability of Large Language Models in Anatomy-Related Question Answering*. Clin Anat. [doi:10.1002/ca.70187](https://doi.org/10.1002/ca.70187)
-:::
-
-## E a alucinação não é uniforme no globo {#e-a-alucinacao-nao-e-uniforme-no-globo .smaller}
-
-Kim, Kipchumba & Min (2025) validaram **3.451 citações** geradas por quatro modelos contra a API do CrossRef, estratificando por país de origem da publicação:
-
-::: {.bsl-destaque}
-As taxas de alucinação **passaram de 80% para publicações de países de baixa renda** — e a fabricação cresceu forte para publicações dos anos 2020 em todas as regiões.
-:::
-
-Na ordem de importância dos fatores: **modelo > nível de renda do país > período de publicação**.
-
-::: {.bsl-alerta}
-Para nós isso é concreto: a literatura **brasileira, latino-americana e africana** é justamente a que o modelo conhece pior — e portanto a que ele mais inventa. Guarde isto para o bloco 5.
-:::
-
-::: {.fonte}
-Kim E, Kipchumba F, Min S (2025). *Geographic Variation in LLM DOI Fabrication: Cross-Country Analysis of Citation Accuracy Across Four Large Language Models*. Publications 13(4):49. [doi:10.3390/publications13040049](https://doi.org/10.3390/publications13040049)
+Zhao et al. (2026), arXiv:2605.07723 — preprint · Kim E, Kipchumba F, Min S (2025). *Geographic Variation in LLM DOI Fabrication: Cross-Country Analysis of Citation Accuracy Across Four Large Language Models*. Publications 13(4):49. [doi:10.3390/publications13040049](https://doi.org/10.3390/publications13040049)
 :::
 
 ## Em junho de 2026, os robôs passaram as pessoas {#em-junho-de-2026-os-robos-passaram-as-pessoas .smaller}
@@ -475,114 +447,49 @@ Até aqui, o **mecanismo A**. O resto deste bloco é sobre o **B** — por que a
 **Cuidado com este número.** É a medição de *uma* empresa, sobre *a fração da web que passa por ela*, com uma classificação de tráfego recente — o próprio Prince diz que o dado "is a bit messy". Use como ordem de grandeza, não como estatística.
 :::
 
+**O Brasil não é a média mundial.** Ao vivo agora: <https://radar.cloudflare.com/bots/br> — a proporção bot/humano, a série temporal e, se der tempo, a comparação com `/bots/us`. Os números mudam de semana para semana, por isso não estão fixados aqui.
+
 ::: {.fonte}
 Tom's Hardware (04/06/2026), a partir de postagem de M. Prince: <https://www.tomshardware.com/tech-industry/artificial-intelligence/bots-have-now-passed-human-traffic-online-cloudflare-boss-laments-says-agentic-traffic-wasnt-expected-to-eclipse-real-people-until-next-year>
 :::
 
-## O Brasil não é a média mundial {#o-brasil-nao-e-a-media-mundial .smaller}
-
-A Cloudflare publica o mesmo indicador por país, em tempo real:
-
-::: {.bsl-destaque}
-**Ao vivo agora:** <https://radar.cloudflare.com/bots/br>
-:::
-
-O que olhar na tela: a proporção bot/humano do Brasil, a série temporal, e — se der tempo — comparar com `/bots/us`.
-
-Os números mudam de semana para semana — por isso não estão fixados em nenhum slide.
-
-::: {.fonte}
-Cloudflare Radar, painel público por país.
-:::
-
-## "Teoria da internet morta": o que ela acerta e o que ela erra {#teoria-da-internet-morta-o-que-ela-acerta-e-o .smaller}
-
-::: {.columns}
-::: {.column width="50%"}
-**O que a metáfora acerta**
-
-- Uma fração crescente do conteúdo online é gerada por máquina.
-- Uma fração crescente do *tráfego* é de máquina.
-- Sinais que usávamos para avaliar relevância (visualizações, engajamento, links) ficaram menos informativos.
-:::
-::: {.column width="50%"}
-**O que ela erra**
-
-- Na formulação original é uma **teoria da conspiração** — supõe intenção coordenada de ocultar pessoas reais.
-- Não é uma hipótese testável do jeito que é enunciada.
-- Nada disso é necessário para o argumento deste workshop.
-:::
-:::
-
-::: {.bsl-alerta}
-**Use como figura de linguagem, declarando que é figura de linguagem.** O fenômeno mensurável — tráfego e conteúdo automatizados — é suficiente e não precisa de conspiração.
-:::
-
-O verbete abaixo reúne a origem, as formulações e a recepção da ideia. É **fonte terciária**: serve para documentar o que a teoria afirma e de onde ela veio — não para sustentar afirmação empírica. Os números deste bloco vêm das fontes primárias dos outros slides.
-
-::: {.fonte}
-*Dead Internet theory*: <https://en.wikipedia.org/wiki/Dead_Internet_theory>
-:::
-
-## Por que uma página deixou de ser um documento {#por-que-uma-pagina-deixou-de-ser-um-documento .smaller}
-
-::: {.bsl-alerta}
-**Correção de um erro comum:** não é que "o HTML5 foi substituído por JSON e CSS". HTML continua sendo o formato da página. O que mudou foi **quem monta a página**.
-:::
+## A casca vazia: a página deixou de ser um documento {#por-que-uma-pagina-deixou-de-ser-um-documento .smaller}
 
 - **Antes (web de documentos):** o servidor devolvia HTML com o conteúdo dentro. `curl` numa URL trazia o texto.
-- **Agora (*single-page applications*):** o servidor devolve um HTML praticamente vazio + JavaScript. O JavaScript chama uma **API que devolve JSON**, e monta o conteúdo **no navegador**.
-
-::: {.bsl-destaque}
-Consequência: um programa que apenas baixa a URL recebe **a casca, não o conteúdo**. Para ver o que você vê, ele precisaria executar um navegador inteiro.
-:::
-
-Isso se chama *client-side rendering*. Não é conspiração contra robôs: é escolha de arquitetura feita por outras razões — interatividade, custo de servidor. O efeito colateral é que a web ficou **mais cara de ler por máquina**.
-
-## Demonstração 1 · a casca vazia {#demonstracao-1-a-casca-vazia .smaller}
+- **Agora (*single-page applications*):** o servidor devolve um HTML praticamente vazio + JavaScript, que chama uma **API que devolve JSON** e monta o conteúdo **no navegador**. HTML continua sendo o formato da página; o que mudou foi **quem monta a página** (*client-side rendering*).
 
 Ao preparar estes slides, tentei buscar programaticamente o número de bots do Brasil na página da Cloudflare Radar. O que voltou:
 
 > "Based on the webpage content provided, **no specific numerical data is shown for Brazil's bot vs. human traffic share**. […] The page appears to be a dashboard interface where visualizations would typically be displayed, but those data points are not present."
 
 ::: {.bsl-destaque}
-A página **existe**, **abriu**, **não foi bloqueada** — e mesmo assim não tinha número nenhum. Os números chegam depois, por JSON, quando um navegador executa o JavaScript.
+A página **existe**, **abriu**, **não foi bloqueada** — e mesmo assim não tinha número nenhum. Este é o modo de falha mais comum e o menos percebido: a ferramenta não erra — ela simplesmente **não vê**.
 :::
 
-Este é o modo de falha mais comum e o menos percebido: a ferramenta não erra — ela simplesmente **não vê**.
+Não é conspiração contra robôs: é escolha de arquitetura feita por outras razões — interatividade, custo de servidor.
 
-## Por que o robô é barrado: quatro motivos distintos {#por-que-o-robo-e-barrado-quatro-motivos .smaller}
+## O 403: por que o robô é barrado {#por-que-o-robo-e-barrado-quatro-motivos .smaller}
+
+Tentei ler programaticamente um artigo de **acesso aberto** na Wiley Online Library: *"The page returned a 403 client error"*. Na PubMed Central, a mesma tentativa devolveu **uma página de reCAPTCHA do Google** — não o artigo. São quatro motivos distintos:
 
 | Motivo | Quem impõe | Mecanismo |
-|---|---|---|
+|----------------------|-------------|------------------------------|
 | **Carga de servidor** | qualquer site | limite de taxa, captcha, *rate limiting* |
 | **Termos de uso / `robots.txt`** | o site | convenção; obedecida por crawlers "bem-comportados" |
 | **Segurança** | CDN / WAF | detecção de bot, desafio de JavaScript, captcha |
 | **Licenciamento de conteúdo** | editora / CDN | bloqueio por padrão + cobrança por acesso |
 
-::: {.bsl-destaque}
-O quarto motivo é o novo. Desde **1º de julho de 2025** a Cloudflare bloqueia *crawlers* de IA **por padrão** em sites novos e lançou o *pay-per-crawl*: o acesso deixou de ser livre e passou a ser negociado.
-:::
-
-::: {.fonte}
-Cloudflare, *Content Independence Day: no AI crawl without compensation!* (01/07/2025): <https://blog.cloudflare.com/content-independence-day-no-ai-crawl-without-compensation/>
-:::
-
-## Demonstração 2 · o 403 {#demonstracao-2-o-403 .smaller}
-
-Tentativa de ler programaticamente um artigo de acesso aberto na Wiley Online Library:
-
-```
-Error: There was an error while fetching: The page returned a 403 client error
-```
-
-E na PubMed Central, a mesma tentativa devolveu **uma página de reCAPTCHA do Google** — não o artigo.
+O quarto é o novo: desde **1º de julho de 2025** a Cloudflare bloqueia *crawlers* de IA **por padrão** em sites novos e lançou o *pay-per-crawl* — o acesso deixou de ser livre e passou a ser negociado.
 
 ::: {.bsl-destaque}
 O artigo é **aberto**. A licença permite. O **acesso automatizado**, não. Acesso aberto e acesso legível por máquina são coisas diferentes — e a segunda vem sendo restringida.
 :::
 
-Ambos os casos ocorreram durante a preparação destes slides, em setembro de 2026. O mesmo artigo foi obtido depois por uma **API** — que é exatamente a saída do bloco 2.
+O mesmo artigo foi obtido depois por uma **API** — que é exatamente a saída do bloco 2.
+
+::: {.fonte}
+Tentativas feitas durante a preparação destes slides, em setembro de 2026 · Cloudflare, *Content Independence Day: no AI crawl without compensation!* (01/07/2025): <https://blog.cloudflare.com/content-independence-day-no-ai-crawl-without-compensation/>
+:::
 
 ## O que muda na revisão de literatura {#o-que-muda-na-revisao-de-literatura .smaller}
 
@@ -610,46 +517,41 @@ Não é ter um site bonito. São três coisas:
 Quando as três existem, o problema do bloco 1 desaparece: não há casca vazia para renderizar, não há captcha, e o DOI **vem da base** em vez de ser gerado pelo modelo.
 :::
 
-## OpenAlex {#openalex .smaller}
+## Duas bases com API pública: OpenAlex e Semantic Scholar {#openalex .smaller}
 
 ::: {.columns}
 ::: {.column width="52%"}
+**OpenAlex**
+
 - Mantido pela **OurResearch**, organização sem fins lucrativos (mesma gente do Unpaywall).
-- **Dados em CC0** — domínio público. Pode baixar o dump inteiro.
-- API pública, sem chave obrigatória (basta declarar um e-mail de contato para entrar no *pool* rápido).
+- **Dados em CC0** — domínio público. API sem chave obrigatória (basta declarar um e-mail de contato para entrar no *pool* rápido).
 - Sucessor do Microsoft Academic Graph, descontinuado em 2021.
 :::
 ::: {.column width="48%"}
-**O que isso significa na prática**
-
-É a única base grande de metadados bibliográficos que **você pode replicar inteira na sua máquina**. Uma busca feita nela é auditável por terceiros sem assinatura.
-
-Para reprodutibilidade, essa é a propriedade que importa.
-:::
-:::
-
-::: {.fonte}
-<https://openalex.org> · documentação da API: <https://docs.openalex.org>
-:::
-
-## Semantic Scholar {#semantic-scholar .smaller}
+**Semantic Scholar**
 
 - Mantido pelo **Allen Institute for AI (Ai2)**, instituto de pesquisa sem fins lucrativos em Seattle.
 - Mais de **200 milhões** de registros; API pública com chave gratuita.
-- Diferencial: além de metadados, trabalha **contextos de citação** e *embeddings* — é o que permite busca semântica em vez de só booleana.
+- Diferencial: **contextos de citação** e *embeddings* — é o que permite busca semântica em vez de só booleana.
+:::
+:::
 
 ::: {.bsl-destaque}
-**Por que isso importa para o bloco 3:** boa parte das ferramentas comerciais que vamos testar roda **em cima do Semantic Scholar**. Elas não têm um índice próprio da literatura — têm uma camada de LLM sobre o índice do Ai2.
+O OpenAlex é a única base grande de metadados bibliográficos que **você pode replicar inteira na sua máquina**: uma busca feita nela é auditável por terceiros sem assinatura. Para reprodutibilidade, essa é a propriedade que importa.
+:::
+
+::: {.bsl-alerta}
+Aberto não é impecável: Culbert et al. (2025), que o compararam com WoS e Scopus, recomendam *"caution when utilising OpenAlex for scientometric studies due to the volatility and data quality issues"*.
 :::
 
 ::: {.fonte}
-<https://www.semanticscholar.org> · API: <https://api.semanticscholar.org>
+<https://openalex.org> · <https://docs.openalex.org> · <https://www.semanticscholar.org> · <https://api.semanticscholar.org> · Culbert et al. (2025), [doi:10.1007/s11192-025-05293-3](https://doi.org/10.1007/s11192-025-05293-3)
 :::
 
 ## Quanto cada base cobre, em escala {#quanto-cada-base-cobre-em-escala .smaller}
 
 ```{=html}
-<svg viewBox="0 0 1120 440" width="100%" style="max-height:360px" role="img"
+<svg viewBox="0 0 1120 440" width="100%" style="max-height:335px" role="img"
      aria-label="Diagrama de Euler: as 16,8 milhões de publicações comuns às três bases representam 74,3% da Web of Science, 60,8% da Scopus e apenas 21,8% do OpenAlex no período 2015-2022.">
   <circle cx="360" cy="230" r="190" fill="#1c6e8c" fill-opacity="0.12" stroke="#1c6e8c" stroke-width="2"/>
   <circle cx="470" cy="180" r="103" fill="#a8710a" fill-opacity="0.16" stroke="#a8710a" stroke-width="2"/>
@@ -700,22 +602,6 @@ Para reprodutibilidade, essa é a propriedade que importa.
 Culbert JH, Hobert A, Jahn N, Haupka N, Schmidt M, Donner P, Mayr P (2025). *Reference coverage analysis of OpenAlex compared to Web of Science and Scopus*. Scientometrics. [doi:10.1007/s11192-025-05293-3](https://doi.org/10.1007/s11192-025-05293-3) · números do preprint arXiv:2401.16359 · Messeri & Crockett (2024), Nature 627:49–58
 :::
 
-## E a qualidade dos metadados {#e-a-qualidade-dos-metadados .smaller}
-
-No mesmo corpus compartilhado de 16,8 milhões de publicações:
-
-- Números médios de referências e taxas de cobertura interna **comparáveis** aos das duas bases proprietárias.
-- ORCID: **92% no OpenAlex** vs. 16% na WoS e 32% na Scopus.
-- Resumos: 87% no OpenAlex vs. 92% nas outras duas.
-
-::: {.bsl-alerta}
-Os autores não fazem propaganda: recomendam **"caution when utilising OpenAlex for scientometric studies due to the volatility and data quality issues"**. Cobertura comparável não é qualidade idêntica — o OpenAlex muda entre versões.
-:::
-
-::: {.fonte}
-Culbert JH, Hobert A, Jahn N, Haupka N, Schmidt M, Donner P, Mayr P (2025). *Reference coverage analysis of OpenAlex compared to Web of Science and Scopus*. Scientometrics. [doi:10.1007/s11192-025-05293-3](https://doi.org/10.1007/s11192-025-05293-3)
-:::
-
 ## Cada ferramenta herda o viés do seu corpus {#cada-ferramenta-herda-o-vies-do-seu-corpus .smaller}
 
 | Ferramenta | Sobre qual base busca | Quem controla |
@@ -762,7 +648,7 @@ Gusenbauer & Haddaway (2020) testaram **28 sistemas de busca** em precisão, rev
 
 ## A régua do workshop aplicada ao Google Scholar {#a-regua-aplicada-ao-google-scholar .smaller}
 
-Lembre da distinção do bloco anterior — **busca é objeto ou é evento?**
+Uma distinção que volta no bloco 3: **a busca é um objeto**, que se reexecuta, **ou um evento**, que acontece uma vez?
 
 | | Google Scholar | OpenAlex via API |
 |---|---|---|
@@ -787,15 +673,7 @@ Nenhuma dessas bases indexa bem: literatura cinzenta, teses brasileiras, periód
 
 Em ecologia e evolução isso não é um detalhe: boa parte do conhecimento de história natural de espécies neotropicais está exatamente aí.
 
-**A estratégia é mista, e a divisão de trabalho é clara:**
-
-| Tarefa | Quem faz melhor |
-|---|---|
-| Achar o que é semanticamente parecido, rápido | máquina |
-| Saber que existe uma tese de 1998 de Manaus sobre isso | humano |
-| Aplicar critério de inclusão a 4.000 títulos | máquina (com supervisão) |
-| Decidir *quais* são os critérios de inclusão | humano |
-| Julgar se um resultado é plausível dado o sistema de estudo | humano |
+**A estratégia é mista.** Achar rápido o que é semanticamente parecido, a máquina faz melhor. Saber que existe uma tese de 1998 de Manaus sobre isso, ou julgar se um resultado é plausível dado o sistema de estudo, é humano. A divisão completa, estágio por estágio, vem no bloco 3.
 
 ## API ou MCP? A diferença em uma frase {#api-ou-mcp-a-diferenca-em-uma-frase .smaller}
 
@@ -894,7 +772,7 @@ Formule sua pergunta assim (é o formato que as ferramentas semânticas responde
 **Além da busca padrão, dois modos agênticos** — é aqui que o resultado muda de verdade:
 
 | Modo | O que ele faz a mais |
-|---|---|
+|------------|--------------------------------------------------------------|
 | **Pro** | quebra a pergunta em sub-buscas, aplica filtros, percorre o grafo de citações e compõe uma resposta ancorada nas fontes |
 | **Deep Search** | até **20 buscas em paralelo**, ferramentas de agente como rastreio de citações, e **50 a 100 artigos lidos** antes de responder |
 
@@ -1097,6 +975,8 @@ Vera V, Khandelwal V, Roy K, Garimella R, Surana H, Sheth A (2025). *AI-Augmente
 
 ## Como fica quando se faz direito {#como-fica-quando-se-faz-direito .smaller}
 
+::: {.columns}
+::: {.column width="60%"}
 ::: {.bsl-fig .bsl-fig-alta}
 ![](assets/figs/jamia-fig1-workflow.png){fig-alt="Fluxo de trabalho com LLM integrado ao Covidence: especialista desenvolve a busca (passo 1); triagem de resumos e de texto completo e extração são feitas por LLM, cada etapa calibrada contra um consenso humano em amostras de referência."}
 :::
@@ -1104,24 +984,16 @@ Vera V, Khandelwal V, Roy K, Garimella R, Surana H, Sheth A (2025). *AI-Augmente
 ::: {.credito}
 Fig. 1 de Scherbakov et al. (2025), *J Am Med Inform Assoc* 32:1071–1086, doi:10.1093/jamia/ocaf063. Reproduzida sem alterações sob CC BY-NC 4.0.
 :::
-
-## O detalhe que salta da figura {#o-detalhe-que-salta-da-figura .smaller}
-
-::: {.bsl-destaque}
-**Passo 1 — "Expert develops the search strategy, searches the databases, and imports citations" — é humano.** Numa das revisões sistemáticas assistidas por LLM mais ambiciosas já publicadas, a busca continuou sendo feita por uma pessoa.
 :::
+::: {.column width="40%"}
+**O passo 1, a busca, é humano.** O resto é a arquitetura que torna o uso defensável:
 
-O resto da figura é a arquitetura que torna o uso defensável:
-
-- cada etapa do LLM é **calibrada contra um consenso humano** numa amostra (30 resumos), com *benchmark* medido para os humanos **e** para o modelo;
-- o LLM vota **3 vezes** e decide por maioria (autoconsistência), porque a saída não é determinística;
+- cada etapa do LLM é **calibrada contra um consenso humano** numa amostra (30 resumos), com *benchmark* para os humanos **e** para o modelo;
+- o LLM vota **3 vezes** e decide por maioria, porque a saída não é determinística;
 - categorias com precisão abaixo de 80% voltam para **revisão manual**;
-- e há um número reportado no fim: precisão média de **83,0%** e recall de **86,0%** na extração de dados.
-
-::: {.bsl-alerta}
-Nada disso é "pedir pro ChatGPT fazer a revisão". É engenharia de processo, com medição em cada junta — e com a etapa de busca deliberadamente fora do escopo.
+- e há um número no fim: precisão média de **83,0%** e recall de **86,0%** na extração.
 :::
-
+:::
 
 ## Exercício 2 · a mesma pergunta, agora em R [10 min]{.cronometro} {#exercicio-2-a-mesma-pergunta-agora-em-r-10 .smaller}
 
@@ -1130,7 +1002,7 @@ Nada disso é "pedir pro ChatGPT fazer a revisão". É engenharia de processo, c
 <h4>Passo a passo</h4>
 ```
 
-1. Traduza sua pergunta numa consulta do `openalexR` (use o bloco do slide anterior como molde).
+1. Traduza sua pergunta numa consulta do `openalexR` (use o código do bloco 2 como molde).
 2. Rode e conte quantos registros vieram.
 3. Compare com os 10 do Consensus: **quantos deles estão no resultado do OpenAlex?**
 4. Salve o script. **Esse script é o seu Methods.**
@@ -1146,37 +1018,21 @@ O ponto do exercício não é que o R ache mais coisa. É que o resultado do R *
 
 ## As outras ferramentas, e onde cada uma entra {#as-outras-ferramentas-e-onde-cada-uma-entra .smaller}
 
-| Ferramenta | O que é, de verdade | Quando usar |
-|---|---|---|
-| **Scholar Gateway** | busca semântica sobre corpus de texto completo (Wiley) | quando o argumento está no corpo do artigo, não no resumo |
-| **LeapSpace** | espaço de trabalho de IA da **Elsevier** | se sua instituição assina; herda a cobertura Scopus |
-| **Scite** | **contexto** de citação: quem cita apoiando, contestando ou só mencionando | checar se aquele clássico foi contestado depois |
-| **NotebookLM** | não busca nada — **conversa com o seu acervo**: você sobe os PDFs e ele responde ancorado só neles, com citação de trecho | *depois* da busca: resumir os artigos que você baixou, cruzar o que eles dizem entre si, e interrogar o conjunto |
+Da tabela do bloco 2, o que falta é **quando** usar:
+
+| Ferramenta | Quando usar |
+|------------------|------------------------------------------------------------|
+| **Scholar Gateway** | quando o argumento está no corpo do artigo, não no resumo |
+| **LeapSpace** | se sua instituição assina; herda a cobertura Scopus |
+| **Scite** | checar se aquele clássico foi contestado depois: mostra quem cita apoiando, contestando ou só mencionando |
+| **NotebookLM** | **depois** da busca, sobre os PDFs que você baixou |
 
 ::: {.bsl-destaque}
-**O NotebookLM é a etapa seguinte, e é onde ele é muito bom.** Terminada a busca, você tem 40 PDFs baixados. Subir esse acervo e perguntar a ele — *quais destes usam delineamento experimental?*, *onde eles discordam sobre o efeito da densidade?*, *qual a faixa de tamanho amostral?* — é leitura assistida sobre um corpus **que você escolheu**, com cada resposta apontando o trecho de origem. Isso resolve o mecanismo A do bloco 1: não há o que inventar, porque a fonte está no seu disco.
+**O NotebookLM é a etapa seguinte, e é onde ele é muito bom.** Suba o acervo e pergunte — *quais destes usam delineamento experimental?*, *onde eles discordam sobre o efeito da densidade?*, *qual a faixa de tamanho amostral?* É leitura assistida sobre um corpus **que você escolheu**, com cada resposta apontando o trecho de origem. Isso resolve o mecanismo A do bloco 1: não há o que inventar, porque a fonte está no seu disco.
 :::
 
 ::: {.bsl-alerta}
-**O que ele não é:** ferramenta de busca. Todo tutorial da internet o coloca nessa lista. Usá-lo para "achar literatura" garante que você só encontra o que já tinha — ele não conhece nada além do que você subiu.
-:::
-
-## Um guia aberto, escrito por ecólogos {#um-guia-aberto-escrito-por-ecologos .smaller}
-
-Matthew Grainger e Frode Thomassen Singsaas, do **NINA** (Norsk institutt for naturforskning), mantêm um guia vivo sobre IA em busca e triagem para sínteses de evidência **em ecologia e meio ambiente**.
-
-As recomendações centrais:
-
-1. Validar toda saída de IA com julgamento humano
-2. Documentar tudo — ferramenta, versão, parâmetros, método de validação
-3. **Priorizar sensibilidade sobre precisão na triagem**
-4. Avaliar viés, em especial contra literatura cinzenta e não anglófona
-5. **Preferir ferramentas abertas**, por equidade e reprodutibilidade
-
-Ferramentas que ele indica: **ASReview** (triagem por aprendizado ativo, aberta), **Rayyan**, **Colandr**, **revtools** (deduplicação em R).
-
-::: {.fonte}
-Grainger M, Singsaas FT. *Guide to Using AI in Literature Searching and Screening for Evidence Syntheses*, v0.2 (documento vivo), NINA. <https://ninanor.github.io/AI_review_guide/>
+**O que ele não é:** ferramenta de busca, embora todo tutorial da internet o coloque nessa lista. Usá-lo para "achar literatura" garante que você só encontra o que já tinha.
 :::
 
 # 4 · Demonstração · agente + MCP {#4-demonstracao-agente-mcp .bsl-secao background-color="#f3eee3"}
@@ -1219,18 +1075,35 @@ Amano T, Ramírez-Castañeda V, Berdejo-Espinola V et al. (2023). *The manifold 
 ## O que você vai ver (e o que não vai poder repetir hoje) {#o-que-voce-vai-ver-e-o-que-nao-vai-poder .smaller}
 
 ::: {.bsl-alerta}
-**Aviso honesto, e é por isso que o slide anterior veio primeiro:** esta parte usa ferramenta paga. É **demonstração**, não exercício. Mostro porque é para onde o fluxo está indo — e porque o **protocolo** por baixo é aberto, ainda que o cliente não seja.
+**Aviso honesto, e é por isso que custo e acesso vieram primeiro:** esta parte usa ferramenta paga. É **demonstração**, não exercício. Mostro porque é para onde o fluxo está indo — e porque o **protocolo** por baixo é aberto, ainda que o cliente não seja.
 :::
 
-O que é um **MCP**: um padrão aberto que expõe uma ferramenta externa — uma base bibliográfica, um sistema de arquivos, um repositório — de um jeito que o modelo consegue chamar sozinho, decidindo quando e com quais parâmetros.
+Em vez de eu buscar no Consensus, copiar os resultados e colar no chat, o modelo **chama o Consensus** via MCP e recebe os metadados estruturados. O que observar:
+
+::: {.columns}
+::: {.column width="50%"}
+**A favor**
+
+- Os DOIs vêm da base, não do modelo
+- A verificação é explícita e contável
+:::
+::: {.column width="50%"}
+**Contra**
+
+- A consulta exata que o agente mandou **não fica registrada** por padrão
+- Repetir o prompt amanhã dá outro resultado
+- Custa dinheiro; escala com o uso
+- Concentração: poucas empresas, no Norte
+:::
+:::
 
 ::: {.bsl-destaque}
-Na prática: em vez de eu buscar no Consensus, copiar os resultados e colar no chat, o modelo **chama o Consensus** e recebe os metadados estruturados — com DOI de verdade, vindo da base.
+Se for usar isto em trabalho publicado: **guarde a transcrição inteira da sessão** como material suplementar. É o mais perto de reprodutibilidade que dá para chegar aqui — e ainda assim não é reprodutibilidade.
 :::
 
 ## O prompt {#o-prompt .smaller}
 
-```
+```text
 Preciso de um levantamento exploratório sobre plasticidade fenotípica
 induzida por predador em girinos de anuros neotropicais.
 
@@ -1245,50 +1118,10 @@ induzida por predador em girinos de anuros neotropicais.
 ```
 
 ::: {.bsl-destaque}
-Os itens **4, 5 e 6** são o que separa isto de "pedir referências pro ChatGPT". Sem eles, você voltou ao mecanismo A do bloco 1.
-:::
-
-## O que observar durante a demonstração {#o-que-observar-durante-a-demonstracao .smaller}
-
-::: {.columns}
-::: {.column width="50%"}
-**A favor**
-
-- Os DOIs vêm da base, não do modelo
-- A verificação é explícita e contável
-- O passo 5 força uma declaração de limitação
-- O passo 6 produz o texto do Methods
-:::
-::: {.column width="50%"}
-**Contra**
-
-- A consulta exata que o agente mandou **não fica registrada** por padrão
-- Repetir o prompt amanhã dá outro resultado
-- Custa dinheiro; escala com o uso
-- Concentração: poucas empresas, no Norte
-:::
-:::
-
-::: {.bsl-alerta}
-Se for usar isto em trabalho publicado: **guarde a transcrição inteira da sessão** como material suplementar. É o mais perto de reprodutibilidade que dá para chegar aqui — e ainda assim não é reprodutibilidade.
+Os itens **4, 5 e 6** são o que separa isto de "pedir referências pro ChatGPT": o 4 torna a verificação contável, o 5 força uma declaração de limitação, o 6 produz o texto do Methods. Sem eles, você voltou ao mecanismo A do bloco 1.
 :::
 
 # 5 · Fechamento {#5-fechamento .bsl-secao background-color="#f3eee3"}
-
-## Modelos abertos, rodando na sua máquina {#modelos-abertos-rodando-na-sua-maquina .smaller}
-
-Há hoje modelos de **pesos abertos** publicados por grupos chineses — **Qwen** (Alibaba), **DeepSeek**, **Kimi** (Moonshot AI) — que podem ser baixados e executados localmente (Ollama, LM Studio, llama.cpp).
-
-**O que isso resolve:** custo marginal zero, dado que não sai da sua máquina, funciona sem internet, e independe de uma empresa manter o serviço no ar.
-
-**O que isso não resolve:**
-
-- Modelos de tamanho de fronteira **não cabem** num laptop. O que cabe num equipamento de 48 GB de memória unificada são versões menores e/ou quantizadas — e quantização troca qualidade por memória.
-- **Um modelo local continua sendo o mecanismo A do bloco 1.** Rodar offline não faz ele parar de inventar DOI. Para revisão de literatura, o que importa é a **base**, não onde o modelo roda.
-
-::: {.bsl-alerta}
-**Não vou mostrar ranking de benchmark.** As posições mudam de mês e as avaliações públicas são contestadas e frequentemente autodeclaradas pelos fabricantes — vale aqui a mesma crítica que fizemos ao número do Undermind.
-:::
 
 ## O pesquisador do futuro? {#o-pesquisador-do-futuro .smaller}
 
@@ -1331,7 +1164,7 @@ Fotografe este slide. É o workshop inteiro em nove linhas.
 :::
 
 | # | Etapa | Com o quê | O que registrar |
-|---|---|---|---|
+|---|------------------------|------------------------------------|--------------------|
 | 1 | Pergunta e critérios de inclusão | **você**, antes de abrir qualquer ferramenta | o texto dos critérios |
 | 2 | Sementes (10–20 artigos) | Consensus / Undermind, busca padrão | ferramenta, **modo**, data |
 | 3 | Termos de busca | `litsearchr` sobre as sementes | o script |
@@ -1390,6 +1223,94 @@ Slides, código-fonte e todas as referências deste workshop estão no repositó
 :::
 :::
 
+## Apoio — por que esse editorial abre o workshop e não o encerra {#por-que-esse-editorial-abre-o-workshop .smaller}
+
+Ele responde *"por que ainda precisamos de revisões escritas por gente?"* assim: quem fez a pesquisa primária sabe onde estão as fraquezas metodológicas do campo, sabe **o que os dados não dizem**, e sabe onde a incerteza é real. Nada disso está no texto publicado — portanto nada disso é recuperável por busca.
+
+::: {.bsl-destaque}
+*"A well-referenced summary of the literature, however fluently written, is not a review article just because it is structured like one."*
+:::
+
+E há uma diferença de escopo: o editorial trata de **escrever** revisões, que era a palestra anterior. Hoje o assunto é a etapa antes dela — **achar** o que vai ser revisado.
+
+## Apoio — "teoria da internet morta": o que ela acerta e o que ela erra {#teoria-da-internet-morta-o-que-ela-acerta-e-o .smaller}
+
+::: {.columns}
+::: {.column width="50%"}
+**O que a metáfora acerta**
+
+- Uma fração crescente do conteúdo online é gerada por máquina.
+- Uma fração crescente do *tráfego* é de máquina.
+- Sinais que usávamos para avaliar relevância (visualizações, engajamento, links) ficaram menos informativos.
+:::
+::: {.column width="50%"}
+**O que ela erra**
+
+- Na formulação original é uma **teoria da conspiração** — supõe intenção coordenada de ocultar pessoas reais.
+- Não é uma hipótese testável do jeito que é enunciada.
+- Nada disso é necessário para o argumento deste workshop.
+:::
+:::
+
+::: {.bsl-alerta}
+**Use como figura de linguagem, declarando que é figura de linguagem.** O fenômeno mensurável — tráfego e conteúdo automatizados — é suficiente e não precisa de conspiração.
+:::
+
+O verbete abaixo reúne a origem, as formulações e a recepção da ideia. É **fonte terciária**: serve para documentar o que a teoria afirma e de onde ela veio — não para sustentar afirmação empírica. Os números do bloco 1 vêm das fontes primárias dos outros slides.
+
+::: {.fonte}
+*Dead Internet theory*: <https://en.wikipedia.org/wiki/Dead_Internet_theory>
+:::
+
+## Apoio — a qualidade dos metadados do OpenAlex {#e-a-qualidade-dos-metadados .smaller}
+
+Nas 16,8 milhões de publicações comuns a OpenAlex, WoS e Scopus (2015–2022):
+
+- Números médios de referências e taxas de cobertura interna **comparáveis** aos das duas bases proprietárias.
+- ORCID: **92% no OpenAlex** vs. 16% na WoS e 32% na Scopus.
+- Resumos: 87% no OpenAlex vs. 92% nas outras duas.
+
+::: {.bsl-alerta}
+Os autores não fazem propaganda: recomendam **"caution when utilising OpenAlex for scientometric studies due to the volatility and data quality issues"**. Cobertura comparável não é qualidade idêntica — o OpenAlex muda entre versões.
+:::
+
+::: {.fonte}
+Culbert JH, Hobert A, Jahn N, Haupka N, Schmidt M, Donner P, Mayr P (2025). *Reference coverage analysis of OpenAlex compared to Web of Science and Scopus*. Scientometrics. [doi:10.1007/s11192-025-05293-3](https://doi.org/10.1007/s11192-025-05293-3)
+:::
+
+## Apoio — um guia aberto, escrito por ecólogos {#um-guia-aberto-escrito-por-ecologos .smaller}
+
+Matthew Grainger e Frode Thomassen Singsaas, do **NINA** (Norsk institutt for naturforskning), mantêm um guia vivo sobre IA em busca e triagem para sínteses de evidência **em ecologia e meio ambiente**.
+
+As recomendações centrais:
+
+1. Validar toda saída de IA com julgamento humano
+2. Documentar tudo — ferramenta, versão, parâmetros, método de validação
+3. **Priorizar sensibilidade sobre precisão na triagem**
+4. Avaliar viés, em especial contra literatura cinzenta e não anglófona
+5. **Preferir ferramentas abertas**, por equidade e reprodutibilidade
+
+Ferramentas que ele indica: **ASReview** (triagem por aprendizado ativo, aberta), **Rayyan**, **Colandr**, **revtools** (deduplicação em R).
+
+::: {.fonte}
+Grainger M, Singsaas FT. *Guide to Using AI in Literature Searching and Screening for Evidence Syntheses*, v0.2 (documento vivo), NINA. <https://ninanor.github.io/AI_review_guide/>
+:::
+
+## Apoio — modelos abertos, rodando na sua máquina {#modelos-abertos-rodando-na-sua-maquina .smaller}
+
+Há hoje modelos de **pesos abertos** publicados por grupos chineses — **Qwen** (Alibaba), **DeepSeek**, **Kimi** (Moonshot AI) — que podem ser baixados e executados localmente (Ollama, LM Studio, llama.cpp).
+
+**O que isso resolve:** custo marginal zero, dado que não sai da sua máquina, funciona sem internet, e independe de uma empresa manter o serviço no ar.
+
+**O que isso não resolve:**
+
+- Modelos de tamanho de fronteira **não cabem** num laptop. O que cabe num equipamento de 48 GB de memória unificada são versões menores e/ou quantizadas — e quantização troca qualidade por memória.
+- **Um modelo local continua sendo o mecanismo A do bloco 1.** Rodar offline não faz ele parar de inventar DOI. Para revisão de literatura, o que importa é a **base**, não onde o modelo roda.
+
+::: {.bsl-alerta}
+**Não vou mostrar ranking de benchmark.** As posições mudam de mês e as avaliações públicas são contestadas e frequentemente autodeclaradas pelos fabricantes — vale aqui a mesma crítica que fizemos ao número do Undermind.
+:::
+
 ## Para continuar {#para-continuar .smaller}
 
 ::: {.columns}
@@ -1440,6 +1361,8 @@ Slides, código-fonte e todas as referências deste workshop estão no repositó
 - Gusenbauer M, Haddaway NR (2020). *Which academic search systems are suitable for systematic reviews or meta-analyses? Evaluating retrieval qualities of Google Scholar, PubMed, and 26 other resources*. Research Synthesis Methods 11(2):181–217. doi:10.1002/jrsm.1378
 - Gusenbauer M (2024). *Beyond Google Scholar, Scopus, and Web of Science: an evaluation of the backward and forward citation coverage of 59 databases' citation indices*. Research Synthesis Methods 15(5):802–817. doi:10.1002/jrsm.1729
 
+- Drobniak SM, Cendrowska-Pek M, Gudowska A et al. (2026). *A systematic map of generative AI guidelines and reporting in ecology and evolutionary biology: towards the framework of AI disclosure for Improved Transparency (AIdIT)*. Research Integrity and Peer Review 11:57. doi:10.1186/s41073-026-00230-1
+
 **Editorial e equidade**
 
 - Turchini GM (2026). *Can AI Write Your Next Review? Yes. Does That Make Real Review Articles Redundant? No*. Reviews in Aquaculture 18:e70196. doi:10.1111/raq.70196
@@ -1459,7 +1382,7 @@ Slides, código-fonte e todas as referências deste workshop estão no repositó
 **Figuras reaproveitadas**
 
 - Fig. 1 e Fig. 6 de Scherbakov et al. (2025), *JAMIA*, doi:10.1093/jamia/ocaf063 — reproduzidas sem alterações sob **CC BY-NC 4.0**
-- Os três diagramas esquemáticos são originais, sob CC BY 4.0
+- Os quatro diagramas esquemáticos são originais, sob CC BY 4.0
 
 ::: {.fonte}
 Estes slides: © Diogo B. Provete, sob [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.pt-br).
@@ -1468,10 +1391,10 @@ Estes slides: © Diogo B. Provete, sob [CC BY 4.0](https://creativecommons.org/l
 ## Declaração de uso de IA nesta apresentação {#declaracao-de-uso-de-ia-nesta-apresentacao .smaller}
 
 ::: {.bsl-destaque}
-Estes slides foram preparados com apoio de **Claude (Anthropic), setembro de 2026**, nas etapas de **conceitualização** (crítica e reestruturação do roteiro), **curadoria de dados** (busca e verificação das fontes, via Scholar Gateway, PubMed e busca na web) e **redação** (geração de texto a partir de prompts).
+Estes slides foram preparados com apoio de **Claude (Anthropic), setembro a dezembro de 2026**, nas etapas de **conceitualização** (crítica e reestruturação do roteiro), **curadoria de dados** (busca e verificação das fontes, via Scholar Gateway, PubMed e busca na web) e **redação** (geração e enxugamento de texto a partir de prompts).
 :::
 
-As duas demonstrações do bloco 1 — a casca vazia da Cloudflare Radar e o erro 403 da Wiley — **ocorreram de fato** durante essa preparação e estão reproduzidas literalmente. Os três diagramas esquemáticos (mecanismos de erro; sensibilidade × precisão; cobertura das bases) foram desenhados para esta apresentação; as duas figuras de Scherbakov et al. (2025) são reproduções sob CC BY-NC 4.0, com a licença original preservada.
+As duas demonstrações do bloco 1 — a casca vazia da Cloudflare Radar e o erro 403 da Wiley — **ocorreram de fato** durante essa preparação e estão reproduzidas literalmente. Os quatro diagramas esquemáticos (mapa dos termos; mecanismos de erro; sensibilidade × precisão; cobertura das bases) foram desenhados para esta apresentação; as duas figuras de Scherbakov et al. (2025) são reproduções sob CC BY-NC 4.0, com a licença original preservada.
 
 Todas as citações literais foram conferidas contra os documentos-fonte; todos os DOIs e URLs foram verificados em registros reais. O autor revisou e editou o conteúdo e assume integral responsabilidade por ele.
 
