@@ -1218,7 +1218,7 @@ Slides, código-fonte e todas as referências deste workshop estão no repositó
 :::
 ::: {.column width="45%"}
 ::: {.bsl-qr}
-![](assets/qr-provetelab.png){fig-alt="QR code para provetelab.org"}
+![](assets/qr-slides.png){fig-alt="QR code para os slides: provetelab.org/ia-revisao-literatura"}
 :::
 :::
 :::

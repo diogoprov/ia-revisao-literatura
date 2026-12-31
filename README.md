@@ -143,7 +143,7 @@ custom.scss                      # tema reveal.js com a paleta do site (--bsl-*)
                                  #   + classes do workshop (.bsl-exercicio, .bsl-alerta, .cronometro)
 _quarto.yml                      # projeto Quarto, output-dir: docs, site-url
 LICENSE                          # CC BY 4.0 + licenças das figuras de terceiros
-assets/qr-provetelab.png         # QR code do slide final
+assets/qr-slides.png             # QR code do slide final (https://provetelab.org/ia-revisao-literatura/)
 assets/figs/jamia-fig1-workflow.png    # Scherbakov et al. 2025, Fig. 1 (CC BY-NC)
 assets/figs/jamia-fig6-desempenho.png  # Scherbakov et al. 2025, Fig. 6 (CC BY-NC)
 .github/workflows/publish.yml    # render + deploy no GitHub Pages
